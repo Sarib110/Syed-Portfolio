@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   title: "Syed Sarib Naveed — AI Engineer",
   description:
     "AI Engineer specializing in Multi-Agent Systems, Real-Time Voice AI, and Bilingual Document Intelligence for enterprise clients in the GCC and Australia.",
+  icons: {
+    icon: "/icon.svg",
+  },
 };
 
 export default function RootLayout({
