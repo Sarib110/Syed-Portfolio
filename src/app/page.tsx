@@ -4,6 +4,7 @@ import {
   ENTERPRISE_PLATFORMS,
   EXPERIENCE,
   FEATURED_PROJECTS,
+  HERO_STATS,
   ORGS,
   PROFILE,
   RECOGNITIONS,
@@ -15,8 +16,9 @@ import {
   ArrowUpRight,
   CheckIcon,
   GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
 } from "@/components/Icons";
-import { PendulumHero } from "@/components/PendulumHero";
 import {
   KoraVisual,
   MithaqVisual,
@@ -29,8 +31,109 @@ import { RecognitionGrid } from "@/components/RecognitionGrid";
 export default function HomePage() {
   return (
     <>
-      {/* 1. Interactive Pendulum Hero + Suspended Portrait + 4-Column Stats */}
-      <PendulumHero />
+      {/* 1. Hero + 4-Column Stats */}
+      <section className="hero">
+        <div className="wrap">
+          <div className="hero-grid">
+            <div className="hero-copy" data-reveal="">
+              <div className="now">
+                <span className="now-logo" style={{ background: "#0f1b33", padding: 4 }}>
+                  <img src="/logos/diyar-mark.svg" alt="Diyar United Company" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
+                </span>
+                <span>
+                  {PROFILE.currentRole} <strong>{PROFILE.currentCompany}</strong>
+                </span>
+              </div>
+
+              <h1 className="display">
+                I ship <span className="accent">auditable</span> AI into production.
+              </h1>
+
+              <p className="lead" style={{ maxWidth: 580 }}>
+                {PROFILE.summary}
+              </p>
+
+              <div className="hero-actions">
+                <Link href="/work" className="btn btn-ink">
+                  <span>See What I&apos;ve Shipped</span>
+                  <ArrowRight size={16} />
+                </Link>
+                <a href={`mailto:${PROFILE.email}`} className="btn btn-line">
+                  <MailIcon size={16} />
+                  <span>Email Me</span>
+                </a>
+                <div className="hero-socials">
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="icon-btn"
+                    aria-label="LinkedIn"
+                  >
+                    <LinkedInIcon size={19} />
+                  </a>
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="icon-btn"
+                    aria-label="GitHub"
+                  >
+                    <GitHubIcon size={19} />
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            {/* Right Portrait Card */}
+            <div className="portrait-card" data-reveal="" style={{ "--delay": "0.08s" } as React.CSSProperties}>
+              <div className="portrait-frame">
+                <img src={PROFILE.avatar} alt={PROFILE.name} />
+              </div>
+
+              <div className="portrait-facts">
+                <div className="portrait-fact">
+                  <span className="fact-icon" style={{ background: "#e3eaf7", color: "#2f55f4" }}>
+                    AI
+                  </span>
+                  <div>
+                    <div className="fact-val">22+</div>
+                    <div className="fact-label">Prod agents</div>
+                  </div>
+                </div>
+                <div className="portrait-fact">
+                  <span className="fact-icon" style={{ background: "#e4efe6", color: "#128a49" }}>
+                    SR
+                  </span>
+                  <div>
+                    <div className="fact-val">2 Papers</div>
+                    <div className="fact-label">Nature Portfolio</div>
+                  </div>
+                </div>
+                <div className="portrait-fact">
+                  <span className="fact-icon" style={{ background: "#e2eff5", color: "#0284c7" }}>
+                    2nd
+                  </span>
+                  <div>
+                    <div className="fact-val">PSIFI</div>
+                    <div className="fact-label">50+ teams LUMS</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 4-Column Stats Bar */}
+          <div className="stats" data-reveal="">
+            {HERO_STATS.map((s) => (
+              <div key={s.value}>
+                <div className="stat-num">{s.value}</div>
+                <div className="stat-desc">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 2. Organizations Strip */}
       <section className="orgs-section">
