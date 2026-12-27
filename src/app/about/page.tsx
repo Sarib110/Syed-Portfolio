@@ -58,7 +58,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section soft">
+      <section className="section blue">
         <div className="wrap">
           <div className="head" data-reveal="">
             <div className="head-copy">
@@ -113,7 +113,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section soft">
+      <section className="section peach">
         <div className="wrap">
           <div className="head" data-reveal="">
             <div className="head-copy">

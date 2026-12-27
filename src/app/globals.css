@@ -23,11 +23,7 @@
   --band-2: #2a201a;
   --band-ink: var(--cream);
   --band-ink-2: #d6ccbd;
-  --tint-green: #bfe3cf;
-  --tint-sage: #dfe6cf;
   --tint-blue: #c9d2ff;
-  --tint-sky: #cfe4f2;
-  --tint-dark: var(--dark);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 

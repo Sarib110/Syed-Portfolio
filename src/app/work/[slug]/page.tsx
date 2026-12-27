@@ -2,7 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ALL_CASE_STUDIES } from "@/data/portfolio";
-import { ArrowRight, ArrowUpRight, CheckIcon, LayersIcon } from "@/components/Icons";
+import { ArrowRight, ArrowUpRight, CheckIcon } from "@/components/Icons";
+import { ProjectPicture } from "@/components/ProjectVisuals";
 
 export function generateStaticParams() {
   return ALL_CASE_STUDIES.map((p) => ({ slug: p.slug }));
@@ -33,7 +34,7 @@ export default async function CaseStudyPage({
 
   return (
     <>
-      <section className="case-head">
+      <section className="case-head case-head-tall">
         <div className="wrap">
           <div data-reveal="">
             <div className="breadcrumb">
@@ -99,71 +100,15 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      <section className="section soft" style={{ paddingTop: 48 }}>
+      <div className="case-picture">
         <div className="wrap">
-          {project.slug === "sitemargin" && (
-            <div className="case-hero" data-reveal="" style={{ padding: 0, background: "transparent" }}>
-              <img
-                src="/products/sitemargin-thumb.jpg"
-                alt="SiteMargin multi-tenant construction EVM cost control SaaS and AI Copilot"
-                style={{ width: "100%", aspectRatio: "16 / 9.5", objectFit: "cover", borderRadius: "var(--r-lg)" }}
-              />
-            </div>
-          )}
-
-          {project.slug === "mithaq" && (
-            <div className="case-hero" data-reveal="" style={{ padding: 0, background: "transparent" }}>
-              <img
-                src="/products/mithaq-thumb.jpg"
-                alt="Mithaq bilingual AI contract review and automated Word redlining"
-                style={{ width: "100%", aspectRatio: "16 / 9.5", objectFit: "cover", borderRadius: "var(--r-lg)" }}
-              />
-            </div>
-          )}
-
-          {project.slug === "kora" && (
-            <div className="case-hero" data-reveal="" style={{ padding: 0, background: "transparent" }}>
-              <img
-                src="/products/kora-thumb.jpg"
-                alt="Kora multi-tenant enterprise Voice Operations platform"
-                style={{ width: "100%", aspectRatio: "16 / 9.5", objectFit: "cover", borderRadius: "var(--r-lg)" }}
-              />
-            </div>
-          )}
-
-          {project.slug === "nebras-ai" && (
-            <div className="case-hero" data-reveal="" style={{ padding: 0, background: "transparent" }}>
-              <img
-                src="/covers/nebras.jpg"
-                alt="NEBRAS AI 2.0 multi-cloud enterprise AI orchestration platform"
-                style={{ width: "100%", aspectRatio: "16 / 9.5", objectFit: "cover", borderRadius: "var(--r-lg)" }}
-              />
-            </div>
-          )}
-
-          {project.slug === "veloq-procurement" && (
-            <div className="case-hero" data-reveal="" style={{ padding: 0, background: "transparent" }}>
-              <img
-                src="/covers/procurement.jpg"
-                alt="Procurement Automation Platform with 10+ LangGraph agents"
-                style={{ width: "100%", aspectRatio: "16 / 9.5", objectFit: "cover", borderRadius: "var(--r-lg)" }}
-              />
-            </div>
-          )}
-
-          {project.slug === "spree-ai" && (
-            <div className="case-hero" data-reveal="" style={{ padding: 0, background: "transparent" }}>
-              <img
-                src="/covers/spree-ai.jpg"
-                alt="Spree AI Billing Assistant on SpreeSuite multi-tenant SaaS"
-                style={{ width: "100%", aspectRatio: "16 / 9.5", objectFit: "cover", borderRadius: "var(--r-lg)" }}
-              />
-            </div>
-          )}
+          <div className="case-frame" data-reveal="">
+            <ProjectPicture slug={project.slug} eager />
+          </div>
         </div>
-      </section>
+      </div>
 
-      <section className="section">
+      <section className="section blue">
         <div className="wrap">
           <div className="head" data-reveal="">
             <div className="head-copy">
@@ -180,7 +125,7 @@ export default async function CaseStudyPage({
                 style={{ "--delay": `${idx * 0.06}s` } as React.CSSProperties}
               >
                 <div className="feat-icon">
-                  <LayersIcon size={20} />
+                  <img src={`/art/icons/${project.slug}-${idx + 1}.svg`} width={120} height={120} alt="" loading="lazy" />
                 </div>
                 <h3>{feat.title}</h3>
                 <p>{feat.description}</p>
@@ -190,7 +135,7 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      <section className="section soft">
+      <section className="section">
         <div className="wrap">
           <div className="split2" data-reveal="">
             <div>
@@ -220,10 +165,13 @@ export default async function CaseStudyPage({
         </div>
       </section>
 
-      <section className="section">
+      <section className="section peach">
         <div className="wrap">
           <Link href={`/work/${project.nextSlug}`} className="next-banner" data-reveal="">
-            <div>
+            <div className="next-picture">
+              <ProjectPicture slug={project.nextSlug} />
+            </div>
+            <div className="next-copy">
               <div style={{ fontSize: "0.86rem", color: "var(--band-ink-2)", marginBottom: 8 }}>
                 Next project
               </div>

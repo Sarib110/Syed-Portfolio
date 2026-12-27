@@ -42,6 +42,19 @@
   background: var(--bg-2);
 }
 
+.section.blue {
+  background: var(--blue);
+  color: var(--cream);
+}
+
+.section.blue .lead {
+  color: var(--cream);
+}
+
+.section.peach {
+  background: var(--peach);
+}
+
 .section.band {
   background: var(--band);
   color: var(--band-ink);
@@ -183,6 +196,14 @@
   gap: 22px;
 }
 
+.app,
+.ach,
+.cert,
+.feat,
+.play-account {
+  color: var(--ink);
+}
+
 .app {
   background: var(--surface);
   padding: 10px;
@@ -212,7 +233,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: top left;
   transition: transform 0.6s var(--ease);
 }
 
@@ -220,22 +240,6 @@
   .app:hover .app-media img {
     transform: scale(1.025);
   }
-}
-
-.app-media.tint-sky {
-  background: var(--tint-sky);
-}
-
-.app-media.tint-dark {
-  background: var(--tint-dark);
-}
-
-.app-media.tint-blue {
-  background: var(--tint-blue);
-}
-
-.app-media.tint-green {
-  background: var(--tint-green);
 }
 
 .app-body {
@@ -459,6 +463,9 @@
 
 .ach-media img,
 .cert-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform 0.6s var(--ease);
 }
 
@@ -721,10 +728,6 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
 }
 
 .ach-rank {
@@ -812,11 +815,6 @@
 
 .cert-frame {
   aspect-ratio: 4 / 3;
-  background: var(--bg-2);
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
   position: relative;
   overflow: hidden;
 }
@@ -904,9 +902,52 @@
   font-size: 0.98rem;
 }
 
-.case-hero {
-  overflow: hidden;
-  padding: clamp(24px, 4vw, 44px);
+/* the picture hangs over the edge between the header and the page */
+.case-head-tall {
+  padding-bottom: clamp(130px, 21vw, 320px);
+}
+
+.case-picture {
+  margin-top: calc(-1 * clamp(90px, 17vw, 260px));
+  padding-bottom: clamp(56px, 7vw, 100px);
+}
+
+.case-frame {
+  max-width: 1080px;
+  margin-inline: auto;
+  padding: clamp(8px, 1vw, 14px);
+  background: #ffffff;
+}
+
+.case-frame img {
+  width: 100%;
+  height: auto;
+}
+
+.case-frame.seen {
+  transform: rotate(-1deg);
+}
+
+/* page headers with a drawing standing on the bottom edge */
+.with-art {
+  padding-bottom: 0;
+}
+
+.with-art .wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+  align-items: end;
+  gap: clamp(20px, 4vw, 60px);
+}
+
+.with-art .case-copy {
+  align-self: center;
+  padding-bottom: clamp(44px, 5vw, 68px);
+}
+
+.case-art {
+  width: 100%;
+  height: auto;
 }
 
 .features {
@@ -921,14 +962,31 @@
 }
 
 .feat-icon {
-  width: 46px;
-  height: 46px;
-  background: var(--bg-2);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 18px;
+  display: grid;
+  place-items: center;
+  height: 190px;
+  margin: -14px -14px 22px;
+  background: #7cc6ea;
+}
+
+.feat:nth-child(3n + 2) .feat-icon {
+  background: var(--peach);
+}
+
+.feat:nth-child(3n) .feat-icon {
+  background: #ffcf4a;
+}
+
+.feat-icon img {
+  width: 120px;
+  height: 120px;
+  transition: transform 0.3s var(--ease);
+}
+
+@media (hover: hover) {
+  .feat:hover .feat-icon img {
+    transform: rotate(-6deg) scale(1.08);
+  }
 }
 
 .feat h3 {
@@ -995,6 +1053,22 @@
   .next-banner:hover {
     transform: rotate(-0.6deg) scale(1.01);
   }
+}
+
+.next-picture {
+  flex: 0 0 clamp(200px, 27vw, 380px);
+  padding: 8px;
+  background: #ffffff;
+  transform: rotate(-2deg);
+}
+
+.next-picture img {
+  width: 100%;
+  height: auto;
+}
+
+.next-copy {
+  flex: 1;
 }
 
 .next-circle {
@@ -1093,6 +1167,17 @@ dialog.zoom::backdrop {
   justify-content: center;
 }
 
+.zoom-picture {
+  margin-bottom: 20px;
+}
+
+.zoom-picture img {
+  width: 100%;
+  height: auto;
+  max-height: 56vh;
+  object-fit: cover;
+}
+
 dialog.zoom[open] {
   animation: zoomIn 0.28s var(--ease) both;
 }
@@ -1159,6 +1244,26 @@ dialog.zoom[open] {
   .lab-row {
     grid-template-columns: 1fr;
     gap: 8px;
+  }
+}
+
+@media (max-width: 900px) {
+  .with-art .wrap {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .with-art .case-copy {
+    padding-bottom: 28px;
+  }
+  .case-art {
+    max-width: 560px;
+    margin-inline: auto;
+  }
+  .next-banner {
+    flex-wrap: wrap;
+  }
+  .next-picture {
+    flex-basis: 100%;
   }
 }
 

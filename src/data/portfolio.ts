@@ -4,7 +4,6 @@ export interface FeaturedProject {
   subtitle: string;
   tagline: string;
   description: string;
-  tint: "tint-sky" | "tint-dark" | "tint-blue" | "tint-green";
   iconLabel: string;
   iconBg: string;
   iconColor: string;
@@ -30,8 +29,6 @@ export interface PlatformItem {
   name: string;
   description: string;
   stack: string;
-  accentColor: string;
-  highlights: string[];
   cover: string;
 }
 
@@ -55,9 +52,9 @@ export interface RecognitionItem {
   title: string;
   description: string;
   venue: string;
-  tint: string;
   badgeColor: string;
   cover: string;
+  coverAlt: string;
   url?: string;
   linkLabel?: string;
   category: "Publications" | "Honors & Service" | "Core Specializations";
@@ -92,7 +89,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     tagline: "Multi-tenant EVM platform with an RBAC-governed AI copilot.",
     description:
       "Earned Value Management platform built for construction and EPC teams with database-per-tenant PostgreSQL isolation, single-round-trip SQL reporting, and a function-calling AI copilot with human-in-the-loop write confirmation.",
-    tint: "tint-sky",
     iconLabel: "SM",
     iconBg: "#111827",
     iconColor: "#38bdf8",
@@ -142,7 +138,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     tagline: "Clause-level risk scoring with OCR bounding-box grounding.",
     description:
       "Legal and procurement contract review engine that scores every clause against custom playbooks, links each finding directly to its exact OCR bounding box in the source PDF, and exports negotiation-ready Word redlines.",
-    tint: "tint-dark",
     iconLabel: "MQ",
     iconBg: "#1e293b",
     iconColor: "#6f8bff",
@@ -192,7 +187,6 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     tagline: "Multi-tenant bilingual voice AI platform with hexagonal architecture.",
     description:
       "Standalone enterprise Voice Operations platform bridging Gemini Live and Azure OpenAI Realtime into on-prem PBX trunks (Cisco, Avaya, 3CX) via Asterisk AudioSocket/AMI—complete with a React + Express RBAC admin console, live SSE call monitoring, and hybrid pgvector knowledge search.",
-    tint: "tint-green",
     iconLabel: "KR",
     iconBg: "#0b3d2e",
     iconColor: "#e6b95c",
@@ -254,7 +248,6 @@ export const EXTRA_CASE_STUDIES: FeaturedProject[] = [
     tagline: "Multi-cloud enterprise AI platform running on GCP and Azure from one codebase.",
     description:
       "Architected a hexagonal ports-and-adapters layer that switches LLM, OCR, storage, translation, and vector search between Google Cloud and Azure with a single setting—orchestrating 12 production LangGraph agents and a real-time Arabic/English phone agent.",
-    tint: "tint-blue",
     iconLabel: "NA",
     iconBg: "#111827",
     iconColor: "#6f8bff",
@@ -312,7 +305,6 @@ export const EXTRA_CASE_STUDIES: FeaturedProject[] = [
     tagline: "10+ LangGraph agents cutting compliance reviews from 3 hours to 5 minutes.",
     description:
       "Multi-agent enterprise procurement platform running on FastAPI, Gemini (Vertex AI), and Google Cloud Run—automating compliance checks, contractor evaluation, contract automation, and claims routing with page-level evidence citations.",
-    tint: "tint-green",
     iconLabel: "VQ",
     iconBg: "#111113",
     iconColor: "#3ccf7f",
@@ -360,7 +352,6 @@ export const EXTRA_CASE_STUDIES: FeaturedProject[] = [
     tagline: "Permission-scoped AI billing assistant on a 99.9%-uptime multi-tenant SaaS.",
     description:
       "Introduced Spree AI inside the SpreeSuite multi-tenant billing SaaS—answering live workspace questions and executing billing actions (retrieving bills, reversing late fees, posting invoices) through permission-scoped access tokens across 3,000+ customers per cycle.",
-    tint: "tint-blue",
     iconLabel: "SP",
     iconBg: "#1e3a8a",
     iconColor: "#93c5fd",
@@ -414,9 +405,7 @@ export const ENTERPRISE_PLATFORMS: PlatformItem[] = [
     description:
       "10+ LangGraph agents on FastAPI and Vertex AI cutting Arabic/English compliance reviews from ~3 hours to ~5 minutes with page-level evidence citations.",
     stack: "FastAPI · LangGraph · Vertex AI · pgvector",
-    accentColor: "#3ccf7f",
-    highlights: ["10+ Agents", "3h → 5m", "10K+ RAG"],
-    cover: "/covers/procurement.jpg",
+    cover: "/art/scenes/procurement.webp",
   },
   {
     slug: "spree-ai",
@@ -426,9 +415,7 @@ export const ENTERPRISE_PLATFORMS: PlatformItem[] = [
     description:
       "Permission-scoped workspace AI assistant answering live billing questions and executing actions (retrieving bills, reversing late fees, posting invoices) for 3,000+ customers/cycle.",
     stack: "Node.js · TypeScript · MySQL · Angular",
-    accentColor: "#6f8bff",
-    highlights: ["99.9% Uptime", "3,000+ Customers", "Scoped Tokens"],
-    cover: "/covers/spree-ai.jpg",
+    cover: "/art/scenes/spree.webp",
   },
   {
     slug: "nebras-ai",
@@ -438,9 +425,7 @@ export const ENTERPRISE_PLATFORMS: PlatformItem[] = [
     description:
       "Bilingual phone agent built on Gemini Live and Azure Realtime, bridged from Cisco/Asterisk to handle HR and IT calls with live tool calling and identity verification.",
     stack: "Gemini Live · Azure Realtime · Cisco/Asterisk",
-    accentColor: "#f59e0b",
-    highlights: ["Bilingual AR/EN", "Live Tool Calling", "On-Prem VM"],
-    cover: "/covers/voice-agent.jpg",
+    cover: "/art/scenes/voice.webp",
   },
 ];
 
@@ -525,9 +510,9 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description:
       "Peer-reviewed paper demonstrating +8–12% accuracy improvements over SMOTE, ADASYN, and GAN baselines on imbalanced datasets.",
     venue: "Nature Portfolio · 2025",
-    tint: "var(--tint-blue)",
     badgeColor: "#2f55f4",
-    cover: "/covers/research-ga.jpg",
+    cover: "/art/scenes/genetic.webp",
+    coverAlt: "Sarib with a flask next to a balanced scale, a DNA strand and a robot",
     url: "https://www.nature.com/articles/s41598-025-09424-x",
     linkLabel: "Read Paper",
     category: "Publications",
@@ -542,9 +527,9 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description:
       "Deep learning architecture leveraging scene flow and depth images for accurate 3D hand reconstruction.",
     venue: "Nature Portfolio · 2025",
-    tint: "var(--tint-green)",
     badgeColor: "#128a49",
-    cover: "/covers/research-hand.jpg",
+    cover: "/art/scenes/hand.webp",
+    coverAlt: "A giant hand with every joint marked, scanned by a robot with a camera",
     url: "https://www.nature.com/articles/s41598-025-16821-9",
     linkLabel: "Read Paper",
     category: "Publications",
@@ -559,9 +544,9 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description:
       "Finished 2nd overall among 50+ competing teams at Pakistan's premier university AI competition hosted by LUMS.",
     venue: "LUMS, Lahore · 2025",
-    tint: "var(--tint-sky)",
     badgeColor: "#0284c7",
-    cover: "/covers/award-psifi.jpg",
+    cover: "/art/scenes/psifi.webp",
+    coverAlt: "Sarib lifting a silver cup on the second step of a podium",
     category: "Honors & Service",
     details:
       "Competed against 50+ teams nationwide at PSIFI XVI AI Nexus at Lahore University of Management Sciences (LUMS) in 2025, earning 2nd place overall.",
@@ -574,9 +559,9 @@ export const RECOGNITIONS: RecognitionItem[] = [
     description:
       "Invited peer reviewer evaluating submitted research manuscripts in Artificial Intelligence, Machine Learning, and Computer Vision.",
     venue: "IEEE Access · Ongoing",
-    tint: "var(--tint-sage)",
     badgeColor: "#15803d",
-    cover: "/covers/review-ieee.jpg",
+    cover: "/art/scenes/ieee.webp",
+    coverAlt: "Sarib marking a paper between two tall piles of manuscripts",
     category: "Honors & Service",
     details:
       "Serve as an academic peer reviewer for IEEE Access, assessing methodology, experimental rigor, and reproducibility for submissions in AI, Machine Learning, and Computer Vision.",
@@ -588,18 +573,24 @@ export const SPECIALIZATIONS = [
     issuer: "Agentic AI Architecture",
     title: "Production Multi-Agent Systems & Deterministic Guardrails",
     date: "LangGraph · LangChain · Function Calling · Langfuse",
+    cover: "/art/scenes/agents.webp",
+    coverAlt: "Three robots passing parcels over a railed bridge while Sarib holds a stop sign",
     badge: "AI",
   },
   {
     issuer: "Voice & Telephony AI",
     title: "Real-Time Arabic/English Voice Agents & Telephony Bridging",
     date: "Gemini Live · Azure Realtime · Cisco/Asterisk · WebSockets",
+    cover: "/art/scenes/talk.webp",
+    coverAlt: "Sarib waving to a robot that answers from a phone box, in English and Arabic",
     badge: "VA",
   },
   {
     issuer: "Document Intelligence",
     title: "Bilingual OCR, Bounding-Box Grounding & Auditable RAG",
     date: "Azure Document Intelligence · Google Document AI · pgvector · FAISS",
+    cover: "/art/scenes/docs.webp",
+    coverAlt: "A robot reading a marked-up page in a library while Sarib holds it",
     badge: "DI",
   },
 ];

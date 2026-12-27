@@ -28,12 +28,8 @@ export function RecognitionGrid({ items }: { items: RecognitionItem[] }) {
             data-reveal=""
             style={{ "--delay": `${idx * 0.06}s` } as React.CSSProperties}
           >
-            <div className="ach-media" style={{ background: item.tint, padding: 0 }}>
-              <img
-                src={item.cover}
-                alt={item.title}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
+            <div className="ach-media">
+              <img src={item.cover} width={1280} height={960} alt={item.coverAlt} loading="lazy" />
               <span className="ach-rank">{item.rank}</span>
               <button
                 type="button"
@@ -90,19 +86,8 @@ export function RecognitionGrid({ items }: { items: RecognitionItem[] }) {
             <button type="button" className="zoom-close" onClick={closeModal} aria-label="Close">
               <CloseIcon size={18} />
             </button>
-            <div
-              style={{
-                borderRadius: 18,
-                overflow: "hidden",
-                marginBottom: 20,
-                aspectRatio: "16 / 9",
-              }}
-            >
-              <img
-                src={active.cover}
-                alt={active.title}
-                style={{ width: "100%", height: "100%", objectFit: "cover" }}
-              />
+            <div className="zoom-picture">
+              <img src={active.cover} width={1280} height={960} alt={active.coverAlt} />
             </div>
             <div className="ach-event" style={{ marginBottom: 8 }}>
               {active.event}

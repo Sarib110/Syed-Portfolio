@@ -1,59 +1,25 @@
 import React from "react";
 
-export function SiteMarginVisual() {
+// One wide illustration per project, all in the style of the home page.
+const PICTURES: Record<string, { file: string; alt: string }> = {
+  sitemargin: { file: "sitemargin", alt: "Sarib and a robot in a hard hat holding up a cost chart on a building site" },
+  mithaq: { file: "mithaq", alt: "Sarib and a robot checking a contract in English and Arabic with a magnifying glass" },
+  kora: { file: "kora", alt: "A robot with a headset running a telephone switchboard while Sarib waves" },
+  "nebras-ai": { file: "nebras", alt: "Sarib conducting twelve robots, with one cable joining two clouds" },
+  "veloq-procurement": { file: "procurement", alt: "A robot machine sorting papers on a conveyor belt while Sarib drinks coffee" },
+  "spree-ai": { file: "spree", alt: "A robot at a cash register printing a long bill that Sarib is reading" },
+};
+
+export function ProjectPicture({ slug, eager = false }: { slug: string; eager?: boolean }) {
+  const picture = PICTURES[slug];
+  if (!picture) return null;
   return (
     <img
-      src="/products/sitemargin-thumb.jpg"
-      alt="SiteMargin multi-tenant construction EVM cost control SaaS and AI Copilot"
-      style={{ objectPosition: "center" }}
+      src={`/art/scenes/${picture.file}.webp`}
+      width={1600}
+      height={1000}
+      alt={picture.alt}
+      loading={eager ? "eager" : "lazy"}
     />
-  );
-}
-
-export function MithaqVisual() {
-  return (
-    <img
-      src="/products/mithaq-thumb.jpg"
-      alt="Mithaq bilingual AI contract review and automated Word redlining"
-      style={{ objectPosition: "center" }}
-    />
-  );
-}
-
-export function KoraVisual() {
-  return (
-    <img
-      src="/products/kora-thumb.jpg"
-      alt="Kora multi-tenant enterprise Voice Operations platform"
-      style={{ objectPosition: "center" }}
-    />
-  );
-}
-
-export function NebrasFeatureVisual() {
-  return (
-    <div className="feature-cover">
-      <img
-        src="/covers/nebras.jpg"
-        alt="NEBRAS AI 2.0 multi-cloud GCP and Azure enterprise AI orchestration platform with Gemini Live voice agent"
-      />
-    </div>
-  );
-}
-
-export function PlatformMiniBrowser({
-  title,
-  cover,
-}: {
-  domain?: string;
-  title: string;
-  accent?: string;
-  highlights?: string[];
-  cover: string;
-}) {
-  return (
-    <div className="web-card-media">
-      <img src={cover} alt={title} />
-    </div>
   );
 }

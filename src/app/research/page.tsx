@@ -13,19 +13,26 @@ export default function ResearchPage() {
 
   return (
     <>
-      <section className="case-head">
+      <section className="case-head with-art">
         <div className="wrap">
-          <div data-reveal="">
+          <div className="case-copy" data-reveal="">
             <h1 className="display accent">Research</h1>
             <p className="lead" style={{ maxWidth: 660, marginTop: 18 }}>
               Peer-reviewed publications in <em>Scientific Reports</em> (Nature Portfolio), academic peer review for <em>IEEE Access</em>, national AI competition honors, and core production AI specializations.
             </p>
           </div>
+          <img
+            className="case-art"
+            src="/art/research-head.webp"
+            width={1200}
+            height={713}
+            alt="Sarib holding a paper beside a robot in a graduation cap on a pile of books"
+          />
         </div>
       </section>
 
       {/* Section 1: Peer-Reviewed Publications */}
-      <section className="section soft">
+      <section className="section blue">
         <div className="wrap">
           <div className="head" data-reveal="">
             <div className="head-copy">
@@ -41,12 +48,8 @@ export default function ResearchPage() {
                 data-reveal=""
                 style={{ "--delay": `${idx * 0.06}s` } as React.CSSProperties}
               >
-                <div className="cert-frame" style={{ background: pub.tint, padding: 0 }}>
-                  <img
-                    src={pub.cover}
-                    alt={pub.title}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
+                <div className="cert-frame">
+                  <img src={pub.cover} width={1280} height={960} alt={pub.coverAlt} loading="lazy" />
                   <span className="ach-rank">{pub.rank}</span>
                 </div>
                 <div className="cert-body">
@@ -97,12 +100,8 @@ export default function ResearchPage() {
                 data-reveal=""
                 style={{ "--delay": `${idx * 0.06}s` } as React.CSSProperties}
               >
-                <div className="cert-frame" style={{ background: item.tint, padding: 0 }}>
-                  <img
-                    src={item.cover}
-                    alt={item.title}
-                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  />
+                <div className="cert-frame">
+                  <img src={item.cover} width={1280} height={960} alt={item.coverAlt} loading="lazy" />
                   <span className="ach-rank">{item.rank}</span>
                 </div>
                 <div className="cert-body">
@@ -120,7 +119,7 @@ export default function ResearchPage() {
       </section>
 
       {/* Section 3: Production AI Specializations */}
-      <section className="section soft">
+      <section className="section peach">
         <div className="wrap">
           <div className="head" data-reveal="">
             <div className="head-copy">
@@ -137,25 +136,7 @@ export default function ResearchPage() {
                 style={{ "--delay": `${idx * 0.06}s` } as React.CSSProperties}
               >
                 <div className="cert-frame">
-                  <span
-                    className="mono"
-                    style={{
-                      width: 42,
-                      height: 42,
-                      borderRadius: 12,
-                      background: "var(--surface)",
-                      color: "var(--accent)",
-                      display: "inline-flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontWeight: 700,
-                    }}
-                  >
-                    {spec.badge}
-                  </span>
-                  <div style={{ fontWeight: 700, fontSize: "1.05rem", lineHeight: 1.25 }}>
-                    {spec.title}
-                  </div>
+                  <img src={spec.cover} width={1280} height={960} alt={spec.coverAlt} loading="lazy" />
                 </div>
                 <div className="cert-body">
                   <div className="cert-issuer">{spec.issuer}</div>

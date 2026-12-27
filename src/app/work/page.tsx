@@ -7,13 +7,7 @@ import {
   SPECIALIZATIONS,
 } from "@/data/portfolio";
 import { ArrowRight, ArrowUpRight, CheckIcon, GitHubIcon } from "@/components/Icons";
-import {
-  KoraVisual,
-  MithaqVisual,
-  NebrasFeatureVisual,
-  PlatformMiniBrowser,
-  SiteMarginVisual,
-} from "@/components/ProjectVisuals";
+import { ProjectPicture } from "@/components/ProjectVisuals";
 
 export const metadata = {
   title: "Work — Syed Sarib Naveed",
@@ -23,9 +17,9 @@ export const metadata = {
 export default function WorkPage() {
   return (
     <>
-      <section className="case-head">
+      <section className="case-head with-art">
         <div className="wrap">
-          <div data-reveal="">
+          <div className="case-copy" data-reveal="">
             <h1 className="display">
               Shipped, live and <span className="accent">in use</span>.
             </h1>
@@ -33,10 +27,17 @@ export default function WorkPage() {
               Multi-tenant AI SaaS products, ISO 42001 enterprise agent platforms, and real-time voice systems deployed for clients across the GCC and Australia.
             </p>
           </div>
+          <img
+            className="case-art"
+            src="/art/work-head.webp"
+            width={1200}
+            height={706}
+            alt="Sarib at a laptop between a robot with a wrench and a robot with a headset"
+          />
         </div>
       </section>
 
-      <section className="section soft">
+      <section className="section blue">
         <div className="wrap">
           <div className="head" data-reveal="">
             <div className="head-copy">
@@ -53,14 +54,8 @@ export default function WorkPage() {
                 data-reveal=""
                 style={{ "--delay": `${idx * 0.08}s` } as React.CSSProperties}
               >
-                <div className={`app-media ${project.tint}`}>
-                  {project.slug === "sitemargin" ? (
-                    <SiteMarginVisual />
-                  ) : project.slug === "mithaq" ? (
-                    <MithaqVisual />
-                  ) : (
-                    <KoraVisual />
-                  )}
+                <div className="app-media">
+                  <ProjectPicture slug={project.slug} />
                 </div>
                 <div className="app-body">
                   <div className="app-head">
@@ -167,7 +162,9 @@ export default function WorkPage() {
           </div>
 
           <div className="feature" data-reveal="">
-            <NebrasFeatureVisual />
+            <div className="feature-cover">
+              <ProjectPicture slug="nebras-ai" />
+            </div>
             <div className="feature-copy">
               <div className="feature-org">
                 <span className="feature-org-badge" style={{ background: "#0f1b33", padding: 4 }}>
@@ -203,13 +200,9 @@ export default function WorkPage() {
           <div className="webs">
             {ENTERPRISE_PLATFORMS.map((item) => (
               <article key={item.name} className="web-card" data-reveal="">
-                <PlatformMiniBrowser
-                  domain={item.domain}
-                  title={item.name}
-                  accent={item.accentColor}
-                  highlights={item.highlights}
-                  cover={item.cover}
-                />
+                <div className="web-card-media">
+                  <img src={item.cover} width={1600} height={1000} alt="" loading="lazy" />
+                </div>
                 <div className="web-card-body">
                   <div className="web-card-org">{item.org}</div>
                   <h3>{item.name}</h3>
