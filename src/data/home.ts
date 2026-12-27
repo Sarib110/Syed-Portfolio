@@ -27,6 +27,7 @@ export const RESULTS = [
   { number: "70%", text: "less manual review, because fixed rules check what the model says.", source: "NEBRAS AI 2.0, Diyar United" },
   { number: "1,000", text: "documents read every day, in Arabic and English, at over 90% accuracy.", source: "NEBRAS AI 2.0, Diyar United" },
   { number: "100%", text: "Job Success on Upwork, with the Top Rated Plus badge.", source: "My Upwork profile" },
+  { number: "4.8", text: "stars on Fiverr, with 36 orders completed.", source: "My Fiverr profile" },
 ];
 
 export interface Job {
