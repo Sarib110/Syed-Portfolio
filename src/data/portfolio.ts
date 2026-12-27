@@ -530,7 +530,7 @@ export const RECOGNITIONS: RecognitionItem[] = [
     venue: "Nature Portfolio · 2025",
     badgeColor: "#128a49",
     cover: "/art/scenes/hand.webp",
-    coverAlt: "A giant hand with every joint marked, scanned by a robot with a camera",
+    coverAlt: "Sarib raising a palm beside a large 3D copy of a hand with every joint marked, and a robot with a camera",
     url: "https://www.nature.com/articles/s41598-025-16821-9",
     linkLabel: "Read Paper",
     category: "Publications",
