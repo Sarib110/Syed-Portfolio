@@ -76,35 +76,13 @@ export const PROFILE = {
   phone: "+92 316 0867600",
   linkedin: "https://www.linkedin.com/in/syed-sarib-naveed",
   github: "https://github.com/Sarib110",
+  upwork: "https://www.upwork.com/freelancers/~014ca364cd9ffc43cc",
+  instagram: "https://www.instagram.com/sarib_me/",
+  facebook: "https://www.facebook.com/syedsarib.ali.5",
+  studio: "https://nsmlabs.tech/",
   summary:
     "Not demos or prompt wrappers—production multi-agent workflows, real-time Arabic/English phone agents, and OCR-grounded document pipelines running for enterprises in the GCC and Australia. Published in Scientific Reports (Nature Portfolio).",
 };
-
-export const HERO_STATS = [
-  {
-    value: "22+",
-    label: "Production LangGraph agents shipped across GCC & Australian enterprises",
-  },
-  {
-    value: "1,000+",
-    label: "Arabic & English documents processed daily at 90%+ extraction accuracy",
-  },
-  {
-    value: "70%",
-    label: "Reduction in manual enterprise review time with deterministic guardrails",
-  },
-  {
-    value: "2",
-    label: "Peer-reviewed papers published in Scientific Reports (Nature Portfolio)",
-  },
-];
-
-export const ORGS = [
-  { name: "Diyar United Company", logo: "/logos/diyar-mark.svg", bg: "#0f1b33" },
-  { name: "Techfoot", logo: "/logos/techfoot.svg", bg: "#ffffff" },
-  { name: "Veloq", logo: "/logos/veloq.png", bg: "#111113" },
-  { name: "Namal University", logo: "/logos/namal.png", bg: "#ffffff" },
-];
 
 export const FEATURED_PROJECTS: FeaturedProject[] = [
   {
@@ -234,9 +212,10 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
     ],
     role: "Creator & Systems Architect",
     when: "2026",
-    category: "Enterprise Voice Operations · Private Release",
+    category: "Enterprise Voice Operations",
     impactMetric: "3-service multi-tenant monorepo",
-    demoLabel: "Private Release",
+    demoLabel: "Kora Clinic Demo",
+    demoUrl: "https://clinic.nsmlabs.tech/?demo=1",
     features: [
       {
         title: "Dual-Provider Real-Time Voice Engine",

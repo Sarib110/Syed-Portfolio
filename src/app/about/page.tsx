@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { EXPERIENCE, OTHER_SYSTEMS, PROFILE, RECOGNITIONS } from "@/data/portfolio";
+import { EXPERIENCE, OTHER_SYSTEMS, PROFILE, RECOGNITIONS, TECH_STACK } from "@/data/portfolio";
 import { ArrowUpRight, LinkedInIcon, MailIcon } from "@/components/Icons";
 import { RecognitionGrid } from "@/components/RecognitionGrid";
 
@@ -17,7 +17,7 @@ export default function AboutPage() {
           <div className="about-head" data-reveal="">
             <div className="portrait-card" style={{ marginLeft: 0 }}>
               <div className="portrait-frame">
-                <img src={PROFILE.avatar} alt={PROFILE.name} />
+                <img src="/art/photo.webp" width={1256} height={1598} alt={PROFILE.name} />
               </div>
             </div>
 
@@ -127,6 +127,11 @@ export default function AboutPage() {
                 <div className="lab-desc">{sys.desc}</div>
                 <span className="tag">{sys.tag}</span>
               </div>
+            ))}
+          </div>
+          <div className="tools-line" data-reveal="">
+            {TECH_STACK.map((tool) => (
+              <span key={tool.name} className="chip">{tool.name}</span>
             ))}
           </div>
         </div>

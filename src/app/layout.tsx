@@ -1,41 +1,35 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Figtree } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/Navbar";
+import { TopBar } from "@/components/TopBar";
+import { Foot } from "@/components/Foot";
 import { RevealObserver } from "@/components/RevealObserver";
-import { ContactFooter } from "@/components/ContactFooter";
 
-const geistSans = Geist({
-  variable: "--font-sans",
-  subsets: ["latin"],
-});
+const figtree = Figtree({ variable: "--font-sans", subsets: ["latin"] });
 
-const geistMono = Geist_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-});
+const title = "Syed Sarib Naveed, AI engineer";
+const description =
+  "I build AI agents, Arabic and English phone lines, and document readers for large companies in the Gulf and Australia. Based in Islamabad.";
 
 export const metadata: Metadata = {
-  title: "Syed Sarib Naveed — AI Engineer",
-  description:
-    "AI Engineer specializing in Multi-Agent Systems, Real-Time Voice AI, and Bilingual Document Intelligence for enterprise clients in the GCC and Australia.",
-  icons: {
-    icon: "/icon.svg",
-  },
+  title,
+  description,
+  icons: { icon: "/icon.svg" },
+  openGraph: { type: "website", title, description },
+  twitter: { card: "summary", title, description },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export const viewport: Viewport = { themeColor: "#fc8019" };
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={figtree.variable} data-scroll-behavior="smooth">
       <body>
-        <Navbar />
+        <a className="skip" href="#main">Skip to the page</a>
+        <TopBar />
         <RevealObserver />
-        <main>{children}</main>
-        <ContactFooter />
+        <main id="main">{children}</main>
+        <Foot />
       </body>
     </html>
   );
