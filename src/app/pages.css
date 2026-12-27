@@ -843,6 +843,8 @@
 }
 
 .cert-date {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
   margin-top: auto;
   font-size: 0.82rem;
   color: var(--ink-3);
@@ -1226,30 +1228,30 @@ dialog.zoom[open] {
   .certs,
   .features,
   .split2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .play-apps {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .case-meta {
     grid-template-columns: repeat(2, 1fr);
   }
   .job {
-    grid-template-columns: 56px 1fr;
+    grid-template-columns: 56px minmax(0, 1fr);
   }
   .job-meta {
     grid-column: 2;
     text-align: left;
   }
   .lab-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
   }
 }
 
 @media (max-width: 900px) {
   .with-art .wrap {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
   .with-art .case-copy {

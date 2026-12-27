@@ -40,7 +40,7 @@ export default function ResearchPage() {
             </div>
           </div>
 
-          <div className="certs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
+          <div className="certs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
             {publications.map((pub, idx) => (
               <article
                 key={pub.id}
@@ -92,7 +92,7 @@ export default function ResearchPage() {
             </div>
           </div>
 
-          <div className="certs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))" }}>
+          <div className="certs" style={{ gridTemplateColumns: "repeat(auto-fit, minmax(min(320px, 100%), 1fr))" }}>
             {honors.map((item, idx) => (
               <article
                 key={item.id}

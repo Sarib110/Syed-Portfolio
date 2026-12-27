@@ -504,7 +504,7 @@ export const EXPERIENCE: ExperienceItem[] = [
 export const RECOGNITIONS: RecognitionItem[] = [
   {
     id: "sr-ga",
-    rank: "Nature",
+    rank: "Scientific Reports",
     event: "Scientific Reports · 2025",
     title: "Optimizing Imbalanced Learning with Genetic Algorithm",
     description:
@@ -521,7 +521,7 @@ export const RECOGNITIONS: RecognitionItem[] = [
   },
   {
     id: "sr-hand",
-    rank: "Nature",
+    rank: "Scientific Reports",
     event: "Scientific Reports · 2025",
     title: "Scene Flow Based Deep Network for Hand Reconstruction",
     description:
