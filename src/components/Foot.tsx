@@ -5,6 +5,7 @@ import { PROFILE } from "@/data/portfolio";
 const LINKS = [
   ["LinkedIn", PROFILE.linkedin],
   ["Upwork", PROFILE.upwork],
+  ["Fiverr", PROFILE.fiverr],
   ["NSM Labs", PROFILE.studio],
   ["GitHub", PROFILE.github],
   ["Instagram", PROFILE.instagram],

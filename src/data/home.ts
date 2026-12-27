@@ -1,5 +1,7 @@
 // Every word on the home page lives here. Facts come from the CV data in portfolio.ts.
 
+import { PROFILE } from "./portfolio";
+
 export const MITHAQ_DEMO = "https://mithaq.nsmlabs.tech/login?demo=1";
 export const SITEMARGIN_DEMO = "https://sitemargin.nsmlabs.tech/login?demo=1";
 
@@ -21,13 +23,13 @@ export const PLACES = [
   { name: "IEEE Access", logo: "/logos/ieee-wide.svg", role: "Peer reviewer" },
 ];
 
-export const RESULTS = [
+export const RESULTS: { number: string; text: string; source: string; href?: string }[] = [
   { number: "22+", text: "agents running in production, for companies in the Gulf and Australia.", source: "Diyar United and Veloq" },
   { number: "5 min", text: "for a compliance review that used to take three hours, with the page to prove it.", source: "Procurement platform, Veloq" },
   { number: "70%", text: "less manual review, because fixed rules check what the model says.", source: "NEBRAS AI 2.0, Diyar United" },
   { number: "1,000", text: "documents read every day, in Arabic and English, at over 90% accuracy.", source: "NEBRAS AI 2.0, Diyar United" },
-  { number: "100%", text: "Job Success on Upwork, with the Top Rated Plus badge.", source: "My Upwork profile" },
-  { number: "4.8", text: "stars on Fiverr, with 36 orders completed.", source: "My Fiverr profile" },
+  { number: "100%", text: "Job Success on Upwork, with the Top Rated Plus badge.", source: "My Upwork profile", href: PROFILE.upwork },
+  { number: "4.8", text: "stars on Fiverr, with 36 orders completed.", source: "My Fiverr profile", href: PROFILE.fiverr },
 ];
 
 export interface Job {

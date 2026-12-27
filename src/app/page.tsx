@@ -38,7 +38,9 @@ export default function HomePage() {
               <dt>{row.number}</dt>
               <dd>
                 <p className="big-text">{row.text}</p>
-                <p className="small-text">{row.source}</p>
+                <p className="small-text">
+                  {row.href ? <a href={row.href} {...outside}>{row.source}</a> : row.source}
+                </p>
               </dd>
             </div>
           ))}

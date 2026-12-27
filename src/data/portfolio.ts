@@ -74,6 +74,7 @@ export const PROFILE = {
   linkedin: "https://www.linkedin.com/in/syed-sarib-naveed",
   github: "https://github.com/Sarib110",
   upwork: "https://www.upwork.com/freelancers/~014ca364cd9ffc43cc",
+  fiverr: "https://www.fiverr.com/syed_analyst",
   instagram: "https://www.instagram.com/sarib_me/",
   facebook: "https://www.facebook.com/syedsarib.ali.5",
   studio: "https://nsmlabs.tech/",
